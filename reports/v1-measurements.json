@@ -1,0 +1,786 @@
+{
+  "device": {
+    "available": true,
+    "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "memory_mib": 6143,
+    "compute_capability": "8.6",
+    "multiprocessors": 20,
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0"
+  },
+  "experiments": [
+    {
+      "lab": "axpy",
+      "size": "medium",
+      "dimension": 511,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "native CUDA",
+          "median_ms": 0.10342399775981903,
+          "p95_ms": 0.1955839991569519,
+          "samples_ms": [
+            0.14233599603176117,
+            0.11366400122642517,
+            0.09923200309276581,
+            0.09523200243711472,
+            0.09523200243711472,
+            0.1955839991569519,
+            0.10649599879980087,
+            0.10035199671983719,
+            0.11673600226640701,
+            0.10035199671983719
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 60.71322068387029,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "PyTorch reference",
+          "median_ms": 0.05220799893140793,
+          "p95_ms": 0.06451199948787689,
+          "samples_ms": [
+            0.06451199948787689,
+            0.052191998809576035,
+            0.05222399905323982,
+            0.05222399905323982,
+            0.05119999870657921,
+            0.053247999399900436,
+            0.05212799832224846,
+            0.052000001072883606,
+            0.05119999870657921,
+            0.05299200117588043
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 120.27283421166483,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.9809990782389468
+        }
+      ],
+      "timestamp": "2026-12-31T17:19:20.031219+00:00",
+      "timing": "CUDA events; warm-up excluded; reset and host transfers excluded; effective bytes are algorithmic estimates.",
+      "verified": true
+    },
+    {
+      "lab": "reduction",
+      "size": "medium",
+      "dimension": 511,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "global atomics",
+          "median_ms": 0.35686400532722473,
+          "p95_ms": 0.4381760060787201,
+          "samples_ms": [
+            0.35737600922584534,
+            0.35839998722076416,
+            0.35606399178504944,
+            0.35123199224472046,
+            0.358240008354187,
+            0.3491840064525604,
+            0.3481599986553192,
+            0.3563520014286041,
+            0.4381760060787201,
+            0.3696640133857727
+          ],
+          "verified": true,
+          "max_abs_error": 0.004364013671875,
+          "throughput": 1.4663176789718104,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "shared-memory reduction",
+          "median_ms": 0.10433599725365639,
+          "p95_ms": 0.11689600348472595,
+          "samples_ms": [
+            0.11689600348472595,
+            0.11142399907112122,
+            0.10649599879980087,
+            0.10524799674749374,
+            0.10550399869680405,
+            0.1013759970664978,
+            0.10342399775981903,
+            0.10239999741315842,
+            0.1013759970664978,
+            0.10063999891281128
+          ],
+          "verified": true,
+          "max_abs_error": 0.00030517578125,
+          "throughput": 5.015296865643005,
+          "throughput_unit": "effective GB/s",
+          "speedup": 3.4203344456432907
+        }
+      ],
+      "timestamp": "2026-12-31T17:19:20.054107+00:00",
+      "timing": "CUDA events; warm-up excluded; reset and host transfers excluded; effective bytes are algorithmic estimates.",
+      "verified": true
+    },
+    {
+      "lab": "transpose",
+      "size": "medium",
+      "dimension": 511,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "naive transpose",
+          "median_ms": 0.10966400057077408,
+          "p95_ms": 0.1515520066022873,
+          "samples_ms": [
+            0.14553600549697876,
+            0.1515520066022873,
+            0.12390399724245071,
+            0.13212800025939941,
+            0.11590400338172913,
+            0.10342399775981903,
+            0.10342399775981903,
+            0.09843199700117111,
+            0.10035199671983719,
+            0.09932799637317657
+          ],
+          "verified": true,
+          "max_abs_error": 0.0,
+          "throughput": 19.384301037131085,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "padded shared tile",
+          "median_ms": 0.09560000151395798,
+          "p95_ms": 0.1515520066022873,
+          "samples_ms": [
+            0.11555200070142746,
+            0.10342399775981903,
+            0.10444799810647964,
+            0.09523200243711472,
+            0.09596800059080124,
+            0.09222400188446045,
+            0.09216000139713287,
+            0.09216000139713287,
+            0.1515520066022873,
+            0.08320000022649765
+          ],
+          "verified": true,
+          "max_abs_error": 0.0,
+          "throughput": 22.23598291146084,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.14711295851562
+        }
+      ],
+      "timestamp": "2026-12-31T17:19:20.098997+00:00",
+      "timing": "CUDA events; warm-up excluded; reset and host transfers excluded; effective bytes are algorithmic estimates.",
+      "verified": true
+    },
+    {
+      "lab": "gemm",
+      "size": "medium",
+      "dimension": 511,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "naive GEMM",
+          "median_ms": 0.6753280162811279,
+          "p95_ms": 0.7014399766921997,
+          "samples_ms": [
+            0.7014399766921997,
+            0.6848639845848083,
+            0.6737920045852661,
+            0.6748160123825073,
+            0.6758400201797485,
+            0.6776959896087646,
+            0.6737920045852661,
+            0.6686720252037048,
+            0.6707199811935425,
+            0.6758400201797485
+          ],
+          "verified": true,
+          "max_abs_error": 9.918212890625e-05,
+          "throughput": 407.62079665506786,
+          "throughput_unit": "GFLOP/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "tiled GEMM",
+          "median_ms": 0.5492640137672424,
+          "p95_ms": 0.5744640231132507,
+          "samples_ms": [
+            0.5560320019721985,
+            0.5468159914016724,
+            0.549888014793396,
+            0.5529599785804749,
+            0.5437440276145935,
+            0.5437440276145935,
+            0.5486400127410889,
+            0.5744640231132507,
+            0.5539519786834717,
+            0.5415359735488892
+          ],
+          "verified": true,
+          "max_abs_error": 9.918212890625e-05,
+          "throughput": 501.1756406758744,
+          "throughput_unit": "GFLOP/s",
+          "speedup": 1.229514403554766
+        },
+        {
+          "variant": "PyTorch/cuBLAS reference",
+          "median_ms": 0.13963200151920319,
+          "p95_ms": 0.16383999586105347,
+          "samples_ms": [
+            0.16383999586105347,
+            0.15360000729560852,
+            0.14025600254535675,
+            0.14000000059604645,
+            0.13926400244235992,
+            0.14131200313568115,
+            0.13283200562000275,
+            0.13926400244235992,
+            0.131071999669075,
+            0.131071999669075
+          ],
+          "verified": true,
+          "max_abs_error": 5.7220458984375e-05,
+          "throughput": 1971.451680166182,
+          "throughput_unit": "GFLOP/s",
+          "speedup": 4.836484537452197
+        }
+      ],
+      "timestamp": "2026-12-31T17:19:20.263178+00:00",
+      "timing": "CUDA events; warm-up excluded; reset and host transfers excluded; effective bytes are algorithmic estimates.",
+      "verified": true
+    },
+    {
+      "lab": "softmax",
+      "size": "medium",
+      "dimension": 511,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "serial rows",
+          "median_ms": 0.22881599515676498,
+          "p95_ms": 0.26009601354599,
+          "samples_ms": [
+            0.23654399812221527,
+            0.2292799949645996,
+            0.22323200106620789,
+            0.22220799326896667,
+            0.26009601354599,
+            0.23244799673557281,
+            0.22835199534893036,
+            0.22630399465560913,
+            0.2242559939622879,
+            0.24371199309825897
+          ],
+          "verified": true,
+          "max_abs_error": 2.205371856689453e-06,
+          "throughput": 9.218796083529105,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "block-parallel rows",
+          "median_ms": 0.06743999943137169,
+          "p95_ms": 0.07680000364780426,
+          "samples_ms": [
+            0.05923200026154518,
+            0.05427199974656105,
+            0.026623999699950218,
+            0.07065600156784058,
+            0.07475200295448303,
+            0.06758400052785873,
+            0.07680000364780426,
+            0.06963200122117996,
+            0.06729599833488464,
+            0.06348799914121628
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 31.278292078673225,
+          "throughput_unit": "effective GB/s",
+          "speedup": 3.392882519069603
+        }
+      ],
+      "timestamp": "2026-12-31T17:19:20.305625+00:00",
+      "timing": "CUDA events; warm-up excluded; reset and host transfers excluded; effective bytes are algorithmic estimates.",
+      "verified": true
+    },
+    {
+      "lab": "histogram",
+      "size": "medium",
+      "dimension": 511,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "global atomics",
+          "median_ms": 0.2252800017595291,
+          "p95_ms": 0.24048000574111938,
+          "samples_ms": [
+            0.23244799673557281,
+            0.2282239943742752,
+            0.2252800017595291,
+            0.22118400037288666,
+            0.2252800017595291,
+            0.2252800017595291,
+            0.22630399465560913,
+            0.2242559939622879,
+            0.22518399357795715,
+            0.24048000574111938
+          ],
+          "verified": true,
+          "max_abs_error": 0.0,
+          "throughput": 9.290962285388323,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "shared histogram",
+          "median_ms": 0.10395199805498123,
+          "p95_ms": 0.10966400057077408,
+          "samples_ms": [
+            0.10751999914646149,
+            0.10441599786281586,
+            0.1034879982471466,
+            0.10534399747848511,
+            0.10649599879980087,
+            0.10342399775981903,
+            0.1013759970664978,
+            0.09318400174379349,
+            0.10966400057077408,
+            0.1013759970664978
+          ],
+          "verified": true,
+          "max_abs_error": 0.0,
+          "throughput": 20.134947275308317,
+          "throughput_unit": "effective GB/s",
+          "speedup": 2.1671541285851603
+        }
+      ],
+      "timestamp": "2026-12-31T17:19:20.322541+00:00",
+      "timing": "CUDA events; warm-up excluded; reset and host transfers excluded; effective bytes are algorithmic estimates.",
+      "verified": true
+    },
+    {
+      "lab": "launch",
+      "size": "medium",
+      "dimension": 511,
+      "elements": 2093059,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "64 threads",
+          "median_ms": 0.24268800020217896,
+          "p95_ms": 0.3031040132045746,
+          "samples_ms": [
+            0.24780799448490143,
+            0.24473600089550018,
+            0.2314240038394928,
+            0.3031040132045746,
+            0.23756800591945648,
+            0.26419198513031006,
+            0.24371199309825897,
+            0.24166400730609894,
+            0.23552000522613525,
+            0.23430399596691132
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 103.49381913846473,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "128 threads",
+          "median_ms": 0.24115199595689774,
+          "p95_ms": 0.2611199915409088,
+          "samples_ms": [
+            0.2611199915409088,
+            0.24985599517822266,
+            0.2539519965648651,
+            0.2457599937915802,
+            0.23654399812221527,
+            0.23548799753189087,
+            0.23552000522613525,
+            0.2549760043621063,
+            0.23552000522613525,
+            0.23423999547958374
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 104.15301727168466,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0063694444625528
+        },
+        {
+          "variant": "256 threads",
+          "median_ms": 0.24063999950885773,
+          "p95_ms": 0.27750399708747864,
+          "samples_ms": [
+            0.2539519965648651,
+            0.2372799962759018,
+            0.27750399708747864,
+            0.24883200228214264,
+            0.24371199309825897,
+            0.23756800591945648,
+            0.25804799795150757,
+            0.23654399812221527,
+            0.23552000522613525,
+            0.23449599742889404
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 104.37461789919709,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0085106411963978
+        },
+        {
+          "variant": "512 threads",
+          "median_ms": 0.2385919988155365,
+          "p95_ms": 0.26214399933815,
+          "samples_ms": [
+            0.26214399933815,
+            0.2396160066127777,
+            0.2385919988155365,
+            0.23654399812221527,
+            0.23651200532913208,
+            0.24268800020217896,
+            0.24969600141048431,
+            0.2385919988155365,
+            0.23449599742889404,
+            0.23430399596691132
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 105.27053767389145,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.017167387871247
+        }
+      ],
+      "occupancy": [
+        {
+          "max_threads_per_block": 1024,
+          "static_shared_bytes": 0,
+          "local_bytes": 0,
+          "registers_per_thread": 12,
+          "threads_per_block": 64,
+          "active_blocks_per_sm": 16,
+          "theoretical_occupancy": 0.6666666666666666
+        },
+        {
+          "max_threads_per_block": 1024,
+          "static_shared_bytes": 0,
+          "local_bytes": 0,
+          "registers_per_thread": 12,
+          "threads_per_block": 128,
+          "active_blocks_per_sm": 12,
+          "theoretical_occupancy": 1.0
+        },
+        {
+          "max_threads_per_block": 1024,
+          "static_shared_bytes": 0,
+          "local_bytes": 0,
+          "registers_per_thread": 12,
+          "threads_per_block": 256,
+          "active_blocks_per_sm": 6,
+          "theoretical_occupancy": 1.0
+        },
+        {
+          "max_threads_per_block": 1024,
+          "static_shared_bytes": 0,
+          "local_bytes": 0,
+          "registers_per_thread": 12,
+          "threads_per_block": 512,
+          "active_blocks_per_sm": 3,
+          "theoretical_occupancy": 1.0
+        }
+      ],
+      "timestamp": "2026-12-31T17:19:20.791523+00:00",
+      "timing": "CUDA event elapsed time; transfer lab includes copy; stream lab includes event dependency joins. Occupancy is calculated by CUDA Driver API, not measured utilization.",
+      "verified": true
+    },
+    {
+      "lab": "transfer",
+      "size": "medium",
+      "dimension": 511,
+      "elements": 2093059,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "pageable H2D",
+          "median_ms": 0.8764000236988068,
+          "p95_ms": 1.0440640449523926,
+          "samples_ms": [
+            0.8751680254936218,
+            0.8895360231399536,
+            0.8423680067062378,
+            0.8559039831161499,
+            0.8188480138778687,
+            0.8265600204467773,
+            0.8891839981079102,
+            1.0440640449523926,
+            0.8776320219039917,
+            0.9208959937095642
+          ],
+          "verified": true,
+          "max_abs_error": 0.0,
+          "throughput": 9.55298468006123,
+          "throughput_unit": "transfer GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "pinned H2D",
+          "median_ms": 0.6458720266819,
+          "p95_ms": 0.6732159852981567,
+          "samples_ms": [
+            0.6732159852981567,
+            0.6477439999580383,
+            0.6498559713363647,
+            0.6439039707183838,
+            0.6466240286827087,
+            0.6451200246810913,
+            0.6435199975967407,
+            0.6448320150375366,
+            0.6492480039596558,
+            0.6431360244750977
+          ],
+          "verified": true,
+          "max_abs_error": 0.0,
+          "throughput": 12.962685569479586,
+          "throughput_unit": "transfer GB/s",
+          "speedup": 1.356925191823557
+        },
+        {
+          "variant": "pinned D2H",
+          "median_ms": 0.6596640050411224,
+          "p95_ms": 0.6748800277709961,
+          "samples_ms": [
+            0.665440022945404,
+            0.6684160232543945,
+            0.6606400012969971,
+            0.6499199867248535,
+            0.6648640036582947,
+            0.6562560200691223,
+            0.6570559740066528,
+            0.6586880087852478,
+            0.6564480066299438,
+            0.6748800277709961
+          ],
+          "verified": true,
+          "max_abs_error": 0.0,
+          "throughput": 12.691667176046824,
+          "throughput_unit": "transfer GB/s",
+          "speedup": 1.3285551689972432
+        }
+      ],
+      "occupancy": [],
+      "timestamp": "2026-12-31T17:19:21.138667+00:00",
+      "timing": "CUDA event elapsed time; transfer lab includes copy; stream lab includes event dependency joins. Occupancy is calculated by CUDA Driver API, not measured utilization.",
+      "verified": true
+    },
+    {
+      "lab": "fusion",
+      "size": "medium",
+      "dimension": 511,
+      "elements": 2093059,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "two native launches",
+          "median_ms": 0.34806399047374725,
+          "p95_ms": 0.4259839951992035,
+          "samples_ms": [
+            0.37376001477241516,
+            0.347135990858078,
+            0.34406399726867676,
+            0.3489919900894165,
+            0.4259839951992035,
+            0.3665919899940491,
+            0.35020801424980164,
+            0.3389439880847931,
+            0.3336000144481659,
+            0.33670398592948914
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 120.26863204959257,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "fused native kernel",
+          "median_ms": 0.2364479973912239,
+          "p95_ms": 0.31436800956726074,
+          "samples_ms": [
+            0.24985599517822266,
+            0.2662400007247925,
+            0.2396160066127777,
+            0.23654399812221527,
+            0.23635199666023254,
+            0.23347200453281403,
+            0.23244799673557281,
+            0.23244799673557281,
+            0.31436800956726074,
+            0.2354239970445633
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 106.22508237378813,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.4720530277862531
+        }
+      ],
+      "occupancy": [],
+      "timestamp": "2026-12-31T17:19:21.381950+00:00",
+      "timing": "CUDA event elapsed time; transfer lab includes copy; stream lab includes event dependency joins. Occupancy is calculated by CUDA Driver API, not measured utilization.",
+      "verified": true
+    },
+    {
+      "lab": "streams",
+      "size": "medium",
+      "dimension": 511,
+      "elements": 2093059,
+      "repeats": 10,
+      "device": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+        "memory_mib": 6143,
+        "compute_capability": "8.6",
+        "multiprocessors": 20,
+        "torch": "2.14.1+cu130",
+        "cuda": "13.0"
+      },
+      "results": [
+        {
+          "variant": "one stream",
+          "median_ms": 0.3973120003938675,
+          "p95_ms": 0.4546560049057007,
+          "samples_ms": [
+            0.4034239947795868,
+            0.4055039882659912,
+            0.3962880074977875,
+            0.3962880074977875,
+            0.39423999190330505,
+            0.39321601390838623,
+            0.41471999883651733,
+            0.4546560049057007,
+            0.3983359932899475,
+            0.3962880074977875
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 126.4331707831681,
+          "throughput_unit": "effective GB/s",
+          "speedup": 1.0
+        },
+        {
+          "variant": "two streams",
+          "median_ms": 0.47702398896217346,
+          "p95_ms": 0.5408959984779358,
+          "samples_ms": [
+            0.4775039851665497,
+            0.47654399275779724,
+            0.4713279902935028,
+            0.48582398891448975,
+            0.5037440061569214,
+            0.49404799938201904,
+            0.4678399860858917,
+            0.47203201055526733,
+            0.5408959984779358,
+            0.47436800599098206
+          ],
+          "verified": true,
+          "max_abs_error": 4.76837158203125e-07,
+          "throughput": 105.30584868339473,
+          "throughput_unit": "effective GB/s",
+          "speedup": 0.8328973166701122
+        }
+      ],
+      "occupancy": [],
+      "timestamp": "2026-12-31T17:19:21.859900+00:00",
+      "timing": "CUDA event elapsed time; transfer lab includes copy; stream lab includes event dependency joins. Occupancy is calculated by CUDA Driver API, not measured utilization.",
+      "verified": true
+    }
+  ]
+}
