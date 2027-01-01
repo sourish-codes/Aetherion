@@ -1,0 +1,2 @@
+# Install CUDA-enabled PyTorch for your GPU separately per official PyTorch instructions.
+# Aetherion has no other third-party Python requirements.
