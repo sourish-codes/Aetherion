@@ -1,10 +1,11 @@
 """Final browser smoke verification of the actual local GPU web application."""
 import json
+import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 from urllib.request import urlopen
 
-url="http://127.0.0.1:8012/"
+url=f"http://127.0.0.1:{int(os.environ.get('AETHERION_PORT','8012'))}/"
 report=json.loads(urlopen(url+"api/repeatability",timeout=10).read())
 assert report["verified"] and len(report["experiments"])==30
 assert sum(len(x["runs"]) for x in report["experiments"])==90
@@ -46,6 +47,7 @@ with sync_playwright() as p:
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),route
     assert not errors,errors
     page.goto(url+"#home")
+    Path("runtime").mkdir(exist_ok=True)
     page.locator(".site-footer").screenshot(path="runtime/final-mobile-footer.png")
     print("PASS: 19 route/viewport checks, real CUDA launch tuning, report download, neutral footer, approved palette, no JS errors.")
     browser.close()

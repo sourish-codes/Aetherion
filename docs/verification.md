@@ -18,4 +18,10 @@ python -m pip install playwright
 python tests/browser_smoke.py
 ```
 
-Runtime files are excluded by .gitignore. No remote or public deployment was created.
+Runtime files are excluded by .gitignore. The source is public on GitHub; the application runs locally.
+
+## January 1, 2027 release review
+
+The initial source upload was downloaded and all 23 original files matched byte-for-byte. The RTX 3050 was used for a fresh 90-run suite and the automated and browser checks. All passed. A configurable local port and additional Host/Origin and cross-site API validation were subsequently added for the public repository. CPU-only CI skips the two live GPU test methods; local GPU verification remains separate.
+
+The updated release-hardening build passed all 9 local test methods and the 19 browser checks, including a real CUDA launch-tuning request on a dynamically selected loopback port. The earlier complete 90-run GPU result remains valid for the unchanged benchmark engine.

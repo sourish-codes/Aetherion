@@ -47,6 +47,16 @@ class APITests(unittest.TestCase):
         self.assertEqual(self.req("/api/run",b"{}",{"Content-Type":"application/json","Origin":"https://example.org"})[0],403)
         self.assertEqual(self.req("/api/run",b"[]",{"Content-Type":"application/json"})[0],400)
         self.assertEqual(self.req("/api/run",b"x"*4097,{"Content-Type":"application/json"})[0],400)
+    def test_local_host_origin_and_browser_controls(self):
+        self.assertEqual(self.req("/api/history",headers={"Host":"attacker.example"})[0],403)
+        self.assertEqual(self.req("/api/report",headers={"Origin":"https://example.org"})[0],403)
+        self.assertEqual(self.req("/api/history",headers={"Sec-Fetch-Site":"cross-site"})[0],403)
+        self.assertEqual(self.req("/api/history",headers={"Host":f"localhost:{self.http.server_port}"})[0],200)
+        self.assertEqual(self.req("/api/run",b'{"lab":"gemm"}',{"Content-Type":"application/json","Origin":self.url})[0],503)
+        headers=self.req("/")[2]
+        self.assertEqual(headers["Referrer-Policy"],"no-referrer")
+        self.assertEqual(headers["X-Frame-Options"],"DENY")
+        self.assertIn("base-uri 'none'",headers["Content-Security-Policy"])
     def test_unavailable_gpu(self):
         self.assertEqual(self.req("/api/run",b'{"lab":"gemm"}',{"Content-Type":"application/json"})[0],503)
     def test_history_roundtrip(self):

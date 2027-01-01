@@ -16,6 +16,6 @@ The occupancy lab reports registers, static shared bytes, max threads per block,
 - GET /api/history: at most 100 user-triggered measurements
 - GET /api/source: native CUDA source
 - GET /api/profilers: presence of optional tools on PATH, not profiling measurements
-- POST /api/run: JSON object {"lab":"gemm","size":"medium","repeats":15}; bounded values, localhost only, JSON content type and origin validation. Returns device identity, raw samples, latency, correctness, throughput, timestamp and occupancy when applicable.
+- POST /api/run: JSON object {"lab":"gemm","size":"medium","repeats":15}; bounded values, loopback only, local Host and Origin validation, cross-site API protection, and JSON content type validation. Returns device identity, raw samples, latency, correctness, throughput, timestamp and occupancy when applicable.
 
 The static UI uses CSP, no external libraries or API keys, and record/export controls. The local server is intentionally single-threaded to avoid contaminating GPU timing. Runtime output is gitignored.

@@ -2,6 +2,7 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import json
+import os
 import shutil
 from urllib.parse import urlsplit
 from native import Native
@@ -42,10 +43,28 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(code);self.send_header("Content-Type",kind);self.send_header("Content-Length",str(len(data)))
         self.send_header("Cache-Control","no-store")
         self.send_header("X-Content-Type-Options","nosniff")
-        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("X-Frame-Options","DENY")
+        self.send_header("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         self.end_headers();self.wfile.write(data)
+    def local_request(self, api=False):
+        port=self.server.server_port
+        hosts={f"127.0.0.1:{port}",f"localhost:{port}"}
+        # Reject foreign Host headers to prevent browser DNS rebinding.
+        if len(self.headers.get_all("Host",[]))!=1 or self.headers["Host"].lower() not in hosts:
+            self.send(403,{"error":"Local host required"})
+            return False
+        origins=self.headers.get_all("Origin",[])
+        if len(origins)>1 or (origins and origins[0] not in {"http://"+host for host in hosts}):
+            self.send(403,{"error":"Local origin required"})
+            return False
+        if api and self.headers.get("Sec-Fetch-Site") == "cross-site":
+            self.send(403,{"error":"Cross-site API request denied"})
+            return False
+        return True
     def do_GET(self):
         path=urlsplit(self.path).path
+        if not self.local_request(api=path.startswith("/api/")):return
         if path in STATIC:
             name,kind=STATIC[path];self.send(200,(ROOT/"web"/name).read_bytes(),kind)
         elif path=="/api/device":
@@ -68,10 +87,11 @@ class Handler(BaseHTTPRequestHandler):
         else:self.send(404,{"error":"Unknown route"})
     def do_POST(self):
         if self.path!="/api/run":return self.send(404,{"error":"Unknown route"})
-        if self.headers.get("Origin") not in (None,"http://127.0.0.1:8012","http://localhost:8012"):
-            return self.send(403,{"error":"Local origin required"})
+        if not self.local_request(api=True): return
         if self.headers.get("Content-Type","").split(";")[0]!="application/json":return self.send(415,{"error":"JSON required"})
         try:
+            if self.headers.get("Transfer-Encoding") or len(self.headers.get_all("Content-Length",[]))!=1:
+                raise ValueError("Request length invalid")
             length=int(self.headers.get("Content-Length","0"))
             if not 0<length<=4096:raise ValueError("Request size invalid")
             request=json.loads(self.rfile.read(length))
@@ -88,8 +108,10 @@ def main():
     except Exception as exc:
         STARTUP_ERROR=str(exc)
         print("Native execution unavailable:", STARTUP_ERROR,flush=True)
-    server=HTTPServer(("127.0.0.1",8012),Handler)
-    print("Aetherion: http://127.0.0.1:8012",flush=True)
+    port=int(os.environ.get("AETHERION_PORT","8012"))
+    if not 1<=port<=65535: raise ValueError("AETHERION_PORT must be within 1-65535")
+    server=HTTPServer(("127.0.0.1",port),Handler)
+    print(f"Aetherion: http://127.0.0.1:{port}",flush=True)
     try:server.serve_forever()
     finally:
         server.server_close()

@@ -5,3 +5,9 @@ runtime/
 .env
 *.nsys-rep
 *.ncu-rep
+
+# Local settings and generated benchmark data
+.env.*
+!.env.example
+.venv-*/
+reports/local.json
